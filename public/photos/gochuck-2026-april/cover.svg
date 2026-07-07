@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <radialGradient id="dome" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" style="stop-color:#3a3a5a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0a15;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="field" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e4a1e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a2010;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="light1" cx="30%" cy="20%" r="20%">
+      <stop offset="0%" style="stop-color:#fffacd;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:transparent;stop-opacity:0" />
+    </radialGradient>
+    <radialGradient id="light2" cx="70%" cy="20%" r="20%">
+      <stop offset="0%" style="stop-color:#fffacd;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:transparent;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#dome)"/>
+  <rect width="1200" height="900" fill="url(#light1)" opacity="0.5"/>
+  <rect width="1200" height="900" fill="url(#light2)" opacity="0.5"/>
+  <ellipse cx="600" cy="900" rx="850" ry="320" fill="url(#field)"/>
+  <ellipse cx="600" cy="880" rx="160" ry="55" fill="#7a4010" opacity="0.9"/>
+  <line x1="300" y1="0" x2="600" y2="900" stroke="rgba(255,250,205,0.08)" stroke-width="3"/>
+  <line x1="900" y1="0" x2="600" y2="900" stroke="rgba(255,250,205,0.08)" stroke-width="3"/>
+  <line x1="600" y1="0" x2="600" y2="900" stroke="rgba(255,250,205,0.05)" stroke-width="2"/>
+  <text x="600" y="50" text-anchor="middle" font-family="sans-serif" font-size="18" fill="rgba(255,250,205,0.3)" letter-spacing="4">고척스카이돔 · 2026 APRIL</text>
+</svg>
