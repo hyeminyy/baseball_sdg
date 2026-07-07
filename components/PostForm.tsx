@@ -79,25 +79,27 @@ export default function PostForm({ initial, mode }: Props) {
       img.src = url;
     });
 
-  /* ── 업로드 ── */
+  /* ── 업로드 (파일 1장씩 전송 — Vercel 4.5MB 제한 우회) ── */
   const upload = useCallback(async (files: FileList) => {
     const targetSlug = slug || 'uploads';
     setUploading(true);
     setError('');
     try {
-      const fd = new FormData();
+      const allPaths: string[] = [];
       for (const file of Array.from(files)) {
         const blob = await resizeToWebp(file);
         const name = file.type === 'image/svg+xml'
           ? file.name
           : file.name.replace(/\.[^.]+$/, '.webp');
+        const fd = new FormData();
         fd.append('files', blob, name);
+        fd.append('slug', targetSlug);
+        const res = await fetch('/api/upload', { method: 'POST', body: fd });
+        const { paths, error: e } = await res.json();
+        if (e) throw new Error(e);
+        allPaths.push(...paths);
       }
-      fd.append('slug', targetSlug);
-      const res = await fetch('/api/upload', { method: 'POST', body: fd });
-      const { paths, error: e } = await res.json();
-      if (e) throw new Error(e);
-      setPhotos((prev) => [...prev, ...paths]);
+      setPhotos((prev) => [...prev, ...allPaths]);
     } catch {
       setError('업로드에 실패했습니다');
     } finally {
