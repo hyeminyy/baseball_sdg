@@ -57,15 +57,43 @@ export default function PostForm({ initial, mode }: Props) {
   const [error, setError] = useState('');
   const [dropOver, setDropOver] = useState(false);
 
+  /* ── 클라이언트 리사이즈 (Vercel 4.5MB 제한 우회) ── */
+  const resizeToWebp = (file: File): Promise<Blob> =>
+    new Promise((resolve) => {
+      if (file.type === 'image/svg+xml') { resolve(file); return; }
+      const img = new window.Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const MAX = 2048;
+        let { width, height } = img;
+        if (width > MAX || height > MAX) {
+          if (width >= height) { height = Math.round(height * MAX / width); width = MAX; }
+          else { width = Math.round(width * MAX / height); height = MAX; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d')!.drawImage(img, 0, 0, width, height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob((b) => resolve(b!), 'image/webp', 0.85);
+      };
+      img.src = url;
+    });
+
   /* ── 업로드 ── */
   const upload = useCallback(async (files: FileList) => {
     const targetSlug = slug || 'uploads';
     setUploading(true);
     setError('');
-    const fd = new FormData();
-    Array.from(files).forEach((f) => fd.append('files', f));
-    fd.append('slug', targetSlug);
     try {
+      const fd = new FormData();
+      for (const file of Array.from(files)) {
+        const blob = await resizeToWebp(file);
+        const name = file.type === 'image/svg+xml'
+          ? file.name
+          : file.name.replace(/\.[^.]+$/, '.webp');
+        fd.append('files', blob, name);
+      }
+      fd.append('slug', targetSlug);
       const res = await fetch('/api/upload', { method: 'POST', body: fd });
       const { paths, error: e } = await res.json();
       if (e) throw new Error(e);
